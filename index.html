@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom of Winter - Inner Solstice Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --midnight-blue: #1E3A5F;
+            --deep-indigo: #2C3E50;
+            --silver-frost: #C0C9D6;
+            --winter-white: #F0F4F8;
+            --evergreen: #2D5F4F;
+            --soft-sage: #A8C09A;
+            --ice-blue: #B8D4E8;
+            --warm-amber: #D4A574;
+            --slate: #475569;
+            --pearl: #F8FAFC;
+            --cream: #FFF8E7;
+            --gradient-winter: linear-gradient(135deg, #1E3A5F 0%, #2D5F4F 100%);
+            --gradient-frost: linear-gradient(135deg, #B8D4E8 0%, #C0C9D6 100%);
+            --gradient-solstice: linear-gradient(135deg, #2C3E50 0%, #D4A574 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.05) 0%, rgba(45, 95, 79, 0.05) 100%);
+            min-height: 100vh;
+            color: var(--deep-indigo);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating winter elements */
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.15;
+            animation: float 30s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle1 {
+            width: 450px;
+            height: 450px;
+            background: var(--midnight-blue);
+            top: -180px;
+            right: -180px;
+        }
+
+        .bg-circle2 {
+            width: 550px;
+            height: 550px;
+            background: var(--evergreen);
+            bottom: -220px;
+            left: -220px;
+            animation-delay: -10s;
+        }
+
+        .bg-circle3 {
+            width: 400px;
+            height: 400px;
+            background: var(--ice-blue);
+            top: 45%;
+            right: 12%;
+            animation-delay: -20s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.08); }
+            66% { transform: translate(-40px, 40px) scale(0.92); }
+        }
+
+        /* Snowflake animation */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: var(--silver-frost);
+            font-size: 1.5rem;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.9s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: var(--gradient-winter);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--slate);
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .solstice-date {
+            font-style: italic;
+            color: var(--midnight-blue);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-quote {
+            font-style: italic;
+            color: var(--deep-indigo);
+            max-width: 650px;
+            margin: 1.5rem auto 0;
+            line-height: 1.7;
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            border-left: 4px solid var(--evergreen);
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-pill.active {
+            background: var(--gradient-winter);
+            color: white;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-winter);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            color: var(--deep-indigo);
+            margin-bottom: 1.5rem;
+            font-size: 1.9rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-symbol {
+            font-size: 2rem;
+            background: var(--gradient-winter);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Wisdom concepts grid */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, var(--winter-white) 0%, white 100%);
+            padding: 1.75rem;
+            border-radius: 16px;
+            border: 2px solid rgba(30, 58, 95, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(30, 58, 95, 0.25);
+            border-color: var(--midnight-blue);
+        }
+
+        .concept-card h3 {
+            color: var(--evergreen);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .concept-card p {
+            color: var(--slate);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .concept-symbol {
+            font-size: 1.5rem;
+        }
+
+        /* Stations */
+        .stations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .station-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 6px solid var(--evergreen);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .station-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .station-number {
+            display: inline-block;
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-winter);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 42px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .station-card h3 {
+            color: var(--deep-indigo);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .station-description {
+            color: var(--slate);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .prompts-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .prompts-list li {
+            padding: 0.75rem;
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.05) 0%, rgba(45, 95, 79, 0.05) 100%);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .prompts-list li::before {
+            content: '❄';
+            margin-right: 0.75rem;
+            font-size: 1rem;
+        }
+
+        /* Expandable sections */
+        .expandable {
+            background: linear-gradient(135deg, rgba(184, 212, 232, 0.1) 0%, rgba(192, 201, 214, 0.1) 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .expandable:hover {
+            background: linear-gradient(135deg, rgba(184, 212, 232, 0.15) 0%, rgba(192, 201, 214, 0.15) 100%);
+        }
+
+        .expandable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--deep-indigo);
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 0;
+        }
+
+        .expandable.open .expandable-content {
+            max-height: 1500px;
+            margin-top: 1rem;
+        }
+
+        .expand-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .expandable.open .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Reflection section */
+        .reflection-section {
+            background: linear-gradient(135deg, rgba(255, 248, 231, 0.6) 0%, rgba(240, 244, 248, 0.6) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--deep-indigo);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .input-group textarea,
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(30, 58, 95, 0.3);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-group textarea:focus,
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--midnight-blue);
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+        }
+
+        .btn {
+            padding: 0.9rem 2.5rem;
+            background: var(--gradient-winter);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(30, 58, 95, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--midnight-blue);
+            border: 2px solid var(--midnight-blue);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(30, 58, 95, 0.1);
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: linear-gradient(135deg, rgba(45, 95, 79, 0.1) 0%, rgba(168, 192, 154, 0.1) 100%);
+            border-left: 4px solid var(--evergreen);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .info-box strong {
+            color: var(--evergreen);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Winter wisdom cards */
+        .wisdom-card {
+            background: linear-gradient(135deg, rgba(240, 244, 248, 0.8) 0%, white 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--silver-frost);
+        }
+
+        .wisdom-card h4 {
+            color: var(--midnight-blue);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .wisdom-card p {
+            color: var(--slate);
+            line-height: 1.7;
+        }
+
+        /* Crisis box */
+        .crisis-box {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1) 0%, rgba(192, 201, 214, 0.1) 100%);
+            border: 2px solid var(--warm-amber);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .crisis-box h3 {
+            color: var(--warm-amber);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-container { flex-direction: column; align-items: stretch; }
+            .stations-grid { grid-template-columns: 1fr; }
+            .concepts-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background -->
+    <div class="bg-circle bg-circle1"></div>
+    <div class="bg-circle bg-circle2"></div>
+    <div class="bg-circle bg-circle3"></div>
+
+    <!-- Snowflakes -->
+    <div class="snowflake" style="left: 10%; animation-duration: 15s;">❄</div>
+    <div class="snowflake" style="left: 30%; animation-duration: 18s; animation-delay: 2s;">❅</div>
+    <div class="snowflake" style="left: 50%; animation-duration: 20s; animation-delay: 4s;">❄</div>
+    <div class="snowflake" style="left: 70%; animation-duration: 16s; animation-delay: 6s;">❅</div>
+    <div class="snowflake" style="left: 90%; animation-duration: 19s; animation-delay: 8s;">❄</div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Wisdom of Winter</h1>
+            <p class="subtitle">An Inner Solstice Journey Through Creative Expression</p>
+            <p class="solstice-date">Winter Solstice: December 21, 2024 - The longest night, the return of light</p>
+            <div class="theme-quote">
+                "The psyche has its own seasons. Just as nature requires dormancy for regeneration, the human psyche requires periods of withdrawal and integration for psychological growth." — Jungian concept adapted
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-container">
+            <button class="nav-pill active" onclick="showPage(0)">❄ Opening & Grounding</button>
+            <button class="nav-pill" onclick="showPage(1)">❄ Winter Wisdom</button>
+            <button class="nav-pill" onclick="showPage(2)">❄ Seven Stations</button>
+            <button class="nav-pill" onclick="showPage(3)">❄ Integration & Closing</button>
+        </div>
+
+        <!-- PAGE 1: OPENING -->
+        <div class="page active" id="page0">
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Welcome to the Longest Night</h2>
+                
+                <div class="info-box">
+                    <strong>Today's Clinical Focus:</strong>
+                    We're exploring the psychological necessity of dormancy, withdrawal, and integration phases in human development. Using winter as a metaphorical framework, we'll examine how expressive arts therapy can help process loss, support identity reconstruction during transitions, and normalize the cyclical nature of psychological growth versus our culture's emphasis on linear progress.
+                </div>
+
+                <h3 style="color: var(--evergreen); margin: 2rem 0 1rem;">Therapeutic Framework</h3>
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❄</span> Pacing & Energy</h3>
+                        <p>Respect your energy levels. Fatigue and withdrawal are valid psychological states, not moral failures.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❄</span> Shadow Integration</h3>
+                        <p>Difficult emotions and rejected aspects of self are welcome. Integration requires acknowledgment, not suppression.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❄</span> Autonomy & Choice</h3>
+                        <p>You can pass on any activity. Therapeutic autonomy is essential for safety and efficacy.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❄</span> Process-Oriented</h3>
+                        <p>Focus on the therapeutic process of creation, not aesthetic product. Art-making as meaning-making.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Opening Meditation: Entering Winter</h2>
+                
+                <div class="reflection-section">
+                    <p style="color: var(--slate); line-height: 1.9; margin-bottom: 1.5rem;">
+                        <strong style="color: var(--evergreen);">Grounding Exercise: Entering a Winter State (8 minutes)</strong><br><br>
+                        
+                        Find a comfortable position. You may close your eyes or maintain a soft gaze downward.<br>
+                        Take three diaphragmatic breaths... notice the sensation of air entering and leaving your body.<br><br>
+                        
+                        Using guided imagery, imagine a winter landscape.<br>
+                        Notice the sensory details: temperature, visual bareness, muted sounds, the quality of light at dusk.<br>
+                        This landscape represents a psychological state—not permanent, but present.<br><br>
+                        
+                        Trees in winter are not dead; they've entered dormancy—a metabolic slowdown that conserves resources.<br>
+                        Seeds beneath frozen ground are in a state called stratification—cold exposure necessary for germination.<br>
+                        This is biological fact, not metaphor.<br><br>
+                        
+                        As you observe this landscape, reflect:<br>
+                        What aspects of your identity or functioning have entered a dormant state?<br>
+                        What losses are you processing that require psychological integration time?<br>
+                        What new identity structures are forming but not yet visible?<br><br>
+                        
+                        In psychodynamic theory, the psyche requires periods of regression to enable progression.<br>
+                        Withdrawal is not always pathological—sometimes it's preparatory.<br><br>
+                        
+                        Take three more breaths.<br>
+                        When ready, return your awareness to the room.<br>
+                        Bring this observational stance with you into the creative work.
+                    </p>
+                </div>
+            </div>
+
+            <div class="crisis-box">
+                <h3>❄ Emotional Safety Reminder</h3>
+                <p>
+                    Winter themes can bring up grief, loss, depression, or existential feelings. If at any time you feel overwhelmed:
+                    • Step out and take a break
+                    • Signal to the facilitator for support
+                    • Engage only with what feels manageable
+                    <br><br>
+                    <strong>Crisis Resources:</strong> National Suicide Prevention Lifeline: 988 | Crisis Text Line: Text HOME to 741741
+                </p>
+            </div>
+        </div>
+
+        <!-- PAGE 2: WINTER WISDOM -->
+        <div class="page" id="page1">
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Theoretical Framework: Winter as Psychological Metaphor</h2>
+                
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    In expressive arts therapy, seasonal metaphors provide accessible frameworks for understanding complex psychological states. Winter—characterized by withdrawal, dormancy, and reduced external activity—mirrors psychological experiences including grief, depression, identity transition, and the integration phase of trauma processing. This session uses winter as an organizing metaphor to normalize these states and explore their adaptive functions.
+                </p>
+
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❅</span> Adaptive Withdrawal</h3>
+                        <p>Not all withdrawal is avoidance. Strategic disengagement allows for psychological integration, identity reconstruction, and nervous system regulation—essential for long-term resilience.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❅</span> Necessary Regression</h3>
+                        <p>Psychodynamic theory recognizes "regression in service of the ego"—temporary returns to earlier functioning that enable developmental progression and integration of new material.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❅</span> Loss & Reconstruction</h3>
+                        <p>Grief theory (Worden, Neimeyer) emphasizes that meaning-making requires disintegration before reintegration. Identity loss precedes identity reformation.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❅</span> Stripping to Essence</h3>
+                        <p>Existential psychology: Confrontation with limitation, mortality, and uncertainty reveals core values and authentic selfhood beneath socially constructed identities.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Clinical Applications of the Winter Metaphor</h2>
+
+                <div class="wisdom-card">
+                    <h4>Grief & Bereavement Processing</h4>
+                    <p>
+                        Worden's Tasks of Mourning include accepting loss, processing pain, adjusting to changed reality, and finding ongoing connection. The winter metaphor normalizes the "bareness" and reduction that follows loss—life is reorganizing at a level not yet visible. Premature emphasis on "moving forward" or "finding meaning" can inhibit necessary grief work.
+                    </p>
+                </div>
+
+                <div class="wisdom-card">
+                    <h4>Depression vs. Depressive Realism</h4>
+                    <p>
+                        While clinical depression requires treatment, some research suggests mild depressive states can involve more accurate perception of reality (depressive realism). Winter states may involve confronting uncomfortable truths, reevaluating assumptions, or acknowledging limitations—painful but potentially growth-facilitating if time-limited and supported.
+                    </p>
+                </div>
+
+                <div class="wisdom-card">
+                    <h4>Identity Transition & Liminality</h4>
+                    <p>
+                        Turner's concept of liminality describes "betwixt and between" states during identity transitions. The old self-structure has dissolved; the new has not yet formed. This ambiguity is destabilizing but necessary. Winter captures this: what was has died, what will be is not yet visible.
+                    </p>
+                </div>
+
+                <div class="wisdom-card">
+                    <h4>Nervous System Regulation</h4>
+                    <p>
+                        Polyvagal theory: The dorsal vagal system mediates shutdown/conservation responses. Strategic immobilization (rest, withdrawal, stillness) differs from pathological freeze. Winter invites us to distinguish between: (a) protective shutdown requiring intervention, and (b) restorative dormancy that rebuilds capacity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Archetypal & Depth Psychology Perspectives</h2>
+
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header">
+                        <span>❄ Jungian Individuation Process</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <p style="color: var(--slate); line-height: 1.7;">
+                            <strong>Nigredo (Blackening):</strong> In Jungian psychology and alchemical symbolism, nigredo represents the initial stage of transformation—decomposition, putrefaction, death of old forms. Psychologically, this manifests as depression, confusion, dissolution of ego structures. Jung emphasized this stage is not pathology but necessity: "There is no birth of consciousness without pain." Winter embodies nigredo—the composting phase that creates soil for new growth. The psychological task is endurance and observation, not escape.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header">
+                        <span>❄ Shadow Work & Integration</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <p style="color: var(--slate); line-height: 1.7;">
+                            <strong>Shadow as Repository:</strong> Jung's shadow contains rejected, denied, or undeveloped aspects of personality. Winter's darkness provides metaphorical space to acknowledge shadow material without the pressure of immediate action or presentation. In group expressive arts therapy, externalizing shadow through creative media (drawing, movement, writing) allows observation from Self rather than identification. The goal is not elimination but relationship—knowing what lives in our depths.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header">
+                        <span>❄ The Death-Rebirth Archetype</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <p style="color: var(--slate); line-height: 1.7;">
+                            <strong>Cross-Cultural Pattern:</strong> Death-rebirth appears across mythologies (Persephone, Inanna, Christ, Osiris) and psychological development models (Erikson, Levinson). Psychologically, major transitions involve ego death—the dissolution of self-concept that no longer fits—followed by reconstruction. Winter solstice marks the astronomical turning point: maximum darkness, beginning of light's return. Psychologically: the nadir of a difficult period often precedes shift, not because of magical thinking, but because hitting bottom clarifies what must change.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header">
+                        <span>❄ Cyclical vs. Linear Development</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <p style="color: var(--slate); line-height: 1.7;">
+                            <strong>Cultural Context:</strong> Western industrial culture emphasizes linear progress: growth, advancement, accumulation. This creates pathology frameworks for normal cyclical experiences. Feminist psychology, ecopsychology, and Indigenous scholarship critique this linearity, noting that natural systems are cyclical. Human psychology may be more accurately understood as spiral: revisiting themes at deeper levels rather than leaving them behind. Winter states are not regressions or failures—they're returns to depth necessary for sustainable functioning.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Assessment: Are You in a Psychological Winter?</h2>
+                
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1rem;">
+                    Winter states are characterized by:
+                </p>
+                <ul style="color: var(--slate); line-height: 2.2; margin: 1rem 0 1rem 2rem;">
+                    <li><strong>Energy depletion:</strong> Requiring more rest, reduced capacity for external demands</li>
+                    <li><strong>Grief or loss:</strong> Processing endings (relationships, roles, beliefs, health, identity)</li>
+                    <li><strong>Identity ambiguity:</strong> Old self-concept no longer fits; new one not yet formed</li>
+                    <li><strong>Social withdrawal:</strong> Decreased desire for interaction; need for solitude</li>
+                    <li><strong>Reduction & simplification:</strong> Stripped down to essentials; excess falls away</li>
+                    <li><strong>Existential questioning:</strong> Reevaluating meaning, values, direction</li>
+                    <li><strong>Creative drought:</strong> Practices that once nourished feel inaccessible</li>
+                    <li><strong>Incubation:</strong> Sensing something forming beneath awareness but not yet articulated</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Clinical Distinction:</strong>
+                    <em>Winter states</em> are time-limited, relate to identifiable life circumstances, and maintain some connection to meaning/purpose even if attenuated. <em>Major depression</em> involves persistent anhedonia, hopelessness, functional impairment, and potentially requires pharmacological or intensive psychotherapeutic intervention. If symptoms include suicidal ideation, inability to care for self, or duration beyond 2-3 months without improvement, seek psychiatric consultation.
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: SEVEN STATIONS -->
+        <div class="page" id="page2">
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Seven Creative Pathways Through Winter</h2>
+                
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    Choose 2-3 stations that call to you. There's no prescribed order—follow what draws you, what needs expression. Each station offers prompts exploring winter themes: rest, darkness, release, dormancy, and the quiet preparation for rebirth.
+                </p>
+
+                <div class="info-box">
+                    <strong>Pacing:</strong> Spend 15-20 minutes at each station. This is slow work. Winter's gift is not rushing. Take breaks. Stare out windows. Let yourself be still.
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <!-- Station 1: Visual Arts -->
+                <div class="station-card">
+                    <div class="station-number">1</div>
+                    <h3>Visual Arts Station</h3>
+                    <p class="station-description">
+                        Draw, paint, or collage the inner landscape of winter
+                    </p>
+                    
+                    <ul class="prompts-list">
+                        <li>Create a winter landscape that represents your inner world right now—bare trees, frozen water, snow, twilight, caves, deep forest</li>
+                        <li>Draw what needs to rest, what needs to die, what's gestating in darkness</li>
+                        <li>Paint the longest night—what does your darkness look like?</li>
+                        <li>Collage images representing "before winter" and "after winter" with empty space between</li>
+                        <li>Use primarily cool colors, grays, whites, deep blues—honor winter's palette</li>
+                        <li>Create abstract art representing the feeling of hibernation, waiting, dormancy</li>
+                    </ul>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(30, 58, 95, 0.08); border-radius: 8px; font-size: 0.9rem; color: var(--slate);">
+                        <strong>Materials:</strong> Paper, watercolors, charcoal, white/gray pastels, magazines, winter imagery
+                    </div>
+                </div>
+
+                <!-- Station 2: Movement -->
+                <div class="station-card">
+                    <div class="station-number">2</div>
+                    <h3>Movement & Embodiment</h3>
+                    <p class="station-description">
+                        Embody the slowness, stillness, and inward-turning of winter
+                    </p>
+                    
+                    <ul class="prompts-list">
+                        <li>Move in slow motion—what does slowness feel like in your body?</li>
+                        <li>Explore the gesture of turning inward, pulling into yourself, creating protective boundaries</li>
+                        <li>Embody a tree in winter—bare, still, rooted, waiting</li>
+                        <li>Create a movement sequence: summer's expansion → fall's release → winter's contraction</li>
+                        <li>Dance the feeling of hibernation—what quality of rest does your body need?</li>
+                        <li>Move as though you're walking through deep snow—effort, resistance, deliberateness</li>
+                    </ul>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(30, 58, 95, 0.08); border-radius: 8px; font-size: 0.9rem; color: var(--slate);">
+                        <strong>Note:</strong> This can be very small and gentle. Even seated movements count. Honor your energy level.
+                    </div>
+                </div>
+
+                <!-- Station 3: Music & Sound -->
+                <div class="station-card">
+                    <div class="station-number">3</div>
+                    <h3>Music & Sound Station</h3>
+                    <p class="station-description">
+                        Create the soundscape of winter, silence, and solstice
+                    </p>
+                    
+                    <ul class="prompts-list">
+                        <li>What does winter sound like? Use instruments or voice to create winter's quiet, muffled, spacious quality</li>
+                        <li>Create a "soundscape of rest"—what rhythm, tempo, and tone support deep restoration?</li>
+                        <li>Compose or find songs for the longest night—what music holds you in darkness?</li>
+                        <li>Make the sound of something dying, composting, releasing</li>
+                        <li>Create the sound of the moment light begins to return—subtle, barely perceptible shift</li>
+                        <li>Explore silence as music—how much space can you hold between sounds?</li>
+                    </ul>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(30, 58, 95, 0.08); border-radius: 8px; font-size: 0.9rem; color: var(--slate);">
+                        <strong>Materials:</strong> Drums, bells, rain sticks, voice, recorded ambient winter sounds, music streaming
+                    </div>
+                </div>
+
+                <!-- Station 4: Writing -->
+                <div class="station-card">
+                    <div class="station-number">4</div>
+                    <h3>Writing & Poetry</h3>
+                    <p class="station-description">
+                        Give voice to what's dying, resting, and preparing to be born
+                    </p>
+                    
+                    <ul class="prompts-list">
+                        <li>Write a letter to something you're releasing: "Dear [old identity/belief/relationship], it's time for me to let you go..."</li>
+                        <li>Journal as your winter self—what does this part of you need to say?</li>
+                        <li>Write from the perspective of a seed buried in frozen ground: "I am waiting for..."</li>
+                        <li>Create a "Winter Wisdom" poem capturing what this season teaches</li>
+                        <li>Write a dialogue between your "productive summer self" and your "resting winter self"</li>
+                        <li>Complete this: "What I'm composting: ___. What's germinating: ___. What I trust: ___."</li>
+                    </ul>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(30, 58, 95, 0.08); border-radius: 8px; font-size: 0.9rem; color: var(--slate);">
+                        <strong>Tip:</strong> Let your writing be spare, like winter itself. You don't need many words.
+                    </div>
+                </div>
+
+                <!-- Station 5: Drama -->
+                <div class="station-card">
+                    <div class="station-number">5</div>
+                    <h3>Drama & Ritual</h3>
+                    <p class="station-description">
+                        Enact the death-rebirth cycle and solstice turning
+                    </p>
+                    
+                    <ul class="prompts-list">
+                        <li>Create a simple ritual for releasing something: Write it down, speak it aloud, symbolically let it go</li>
+                        <li>Enact a scene where your "spring self" meets your "winter self"—what do they say to each other?</li>
+                        <li>Use objects to represent what's dying and what's being born—place them on opposite sides of the room, then slowly move between them</li>
+                        <li>Create a "threshold crossing" ritual—literally step from one space to another while naming what you're leaving behind and what you're moving toward</li>
+                        <li>Role-play a conversation between Darkness and Light at the moment of solstice</li>
+                        <li>Speak your winter truths out loud: "I am tired. I need rest. I trust the dark."</li>
+                    </ul>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(30, 58, 95, 0.08); border-radius: 8px; font-size: 0.9rem; color: var(--slate);">
+                        <strong>Privacy:</strong> This work can be private—you don't need an audience to do powerful ritual work.
+                    </div>
+                </div>
+
+                <!-- Station 6: Fashion/Adornment -->
+                <div class="station-card">
+                    <div class="station-number">6</div>
+                    <h3>Fashion & Symbolic Creation</h3>
+                    <p class="station-description">
+                        Create wearable reminders of winter's wisdom
+                    </p>
+                    
+                    <ul class="prompts-list">
+                        <li>Create a "winter talisman"—a small object to carry that reminds you rest is sacred</li>
+                        <li>Design or choose clothing that honors your need to withdraw, to be cozy, to turn inward</li>
+                        <li>Make a bracelet or charm using winter colors (white, gray, deep blue, silver)</li>
+                        <li>Create a "boundary object" that symbolizes protecting your energy during winter</li>
+                        <li>Design a symbolic "cloak of darkness"—what would you wear to honor your shadow self?</li>
+                        <li>Make something with natural winter materials: pinecones, evergreen, bare branches, stones</li>
+                    </ul>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(30, 58, 95, 0.08); border-radius: 8px; font-size: 0.9rem; color: var(--slate);">
+                        <strong>Materials:</strong> Beads, string, fabric, natural items, found objects, winter imagery
+                    </div>
+                </div>
+
+                <!-- Station 7: Open Intuitive -->
+                <div class="station-card">
+                    <div class="station-number">7</div>
+                    <h3>Open Intuitive Exploration</h3>
+                    <p class="station-description">
+                        Follow your instinct—let winter guide your creative expression
+                    </p>
+                    
+                    <ul class="prompts-list">
+                        <li>Create a "solstice altar" with objects representing darkness, light, death, rebirth</li>
+                        <li>Build a nest or cave using found materials—create a space for rest and gestation</li>
+                        <li>Make a "winter mandala" using natural materials, arranged and then released</li>
+                        <li>Create whatever your winter self most needs to express right now</li>
+                        <li>Combine multiple mediums to tell the story of your current winter journey</li>
+                        <li>Sit in stillness and see what emerges—winter teaches the art of waiting</li>
+                    </ul>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(30, 58, 95, 0.08); border-radius: 8px; font-size: 0.9rem; color: var(--slate);">
+                        <strong>Freedom:</strong> There are no rules here. Trust what calls to you.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: INTEGRATION -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Integration & Reflection</h2>
+                
+                <div class="reflection-section">
+                    <h3 style="color: var(--evergreen); margin-bottom: 1.5rem;">Personal Winter Reflection</h3>
+                    
+                    <div class="input-group">
+                        <label>What is ready to rest in your life right now?</label>
+                        <textarea id="restInput" placeholder="What needs to stop, slow down, or hibernate for a while?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>What are you composting or releasing?</label>
+                        <textarea id="releaseInput" placeholder="Old identities, beliefs, relationships, patterns that are dying..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>What's germinating in your darkness?</label>
+                        <textarea id="germinatingInput" placeholder="What seeds are planted that you can't see yet but sense growing beneath the surface?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>What did winter teach you today?</label>
+                        <textarea id="wisdomInput" placeholder="Insights, surprises, or shifts in perspective..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>How will you honor your need for winter in the coming weeks?</label>
+                        <textarea id="honorInput" placeholder="Practices, boundaries, rituals, or commitments to rest..."></textarea>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="btn" onclick="saveReflection()">Save My Winter Reflection</button>
+                        <button class="btn btn-secondary" onclick="clearReflection()">Clear</button>
+                    </div>
+
+                    <div id="savedNotice" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(45, 95, 79, 0.2); border-radius: 8px; text-align: center; color: var(--evergreen); font-weight: 600;">
+                        ❄ Reflection saved safely in your inner winter
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Group Sharing Circle (Optional)</h2>
+                
+                <div class="info-box">
+                    <strong>Sharing is Completely Voluntary</strong><br>
+                    You might choose to share: A piece of art, a line from your writing, a gesture from your movement, an insight about your winter, or simply witness others in silence.
+                </div>
+
+                <p style="color: var(--slate); line-height: 1.8; margin-top: 1.5rem;">
+                    <strong style="color: var(--evergreen);">Possible Sharing Prompts:</strong>
+                </p>
+                <ul style="color: var(--slate); line-height: 2.2; margin: 1rem 0 1rem 2rem;">
+                    <li>One word for how winter feels in your body right now</li>
+                    <li>What surprised you about exploring winter themes?</li>
+                    <li>What are you learning to trust about darkness?</li>
+                    <li>How does this reframe your relationship with rest, grief, or stillness?</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Closing Integration: Synthesizing Winter Work</h2>
+                
+                <div class="reflection-section">
+                    <p style="color: var(--slate); line-height: 1.9; margin-bottom: 1.5rem;">
+                        <strong style="color: var(--evergreen);">Integration Exercise (5 minutes)</strong><br><br>
+                        
+                        Return to a grounded seated or standing position.<br>
+                        Take several deep breaths, noticing the quality of your nervous system state.<br><br>
+                        
+                        Reflect on the creative work you engaged in today.<br>
+                        What did externalizing winter themes through expressive arts reveal?<br><br>
+                        Consider these integration questions internally:<br>
+                        • What aspects of my current psychological state did the winter metaphor help me understand?<br>
+                        • What am I learning to accept or allow rather than resist?<br>
+                        • What identity structures are dissolving? What might be forming?<br>
+                        • How can I distinguish between adaptive withdrawal and avoidance?<br><br>
+                        
+                        Solstice represents a turning point—not magical transformation, but the shift from maximum darkness toward gradual light return. Psychologically: recognition that difficult states are temporary, that change is possible even when not yet visible, and that hitting nadir often precedes directional shift.<br><br>
+                        
+                        Place one hand on your body—heart, belly, or wherever feels grounding.<br>
+                        Take three final breaths.<br>
+                        Acknowledge your capacity to hold difficult states.<br>
+                        Return to the present.
+                    </p>
+                </div>
+
+                <div class="info-box" style="margin-top: 2rem;">
+                    <strong>Ongoing Practice Recommendations:</strong>
+                    • Continue expressive arts work as processing tool during winter states<br>
+                    • Distinguish necessary rest from avoidance—seek support if unclear<br>
+                    • Use winter metaphor to normalize cyclical experience<br>
+                    • Track changes over time; winter states should be time-limited<br>
+                    • Consider individual or group therapy for sustained support
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="section-symbol">◈</span> Clinical & Theoretical Resources</h2>
+                
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❄</span> Grief & Loss</h3>
+                        <p>Worden: "Grief Counseling & Grief Therapy"<br>Neimeyer: "Meaning Reconstruction"<br>Kübler-Ross & Kessler</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❄</span> Jungian/Depth</h3>
+                        <p>Jung: "Man and His Symbols"<br>Von Franz: "Shadow & Evil"<br>Hollis: "The Middle Passage"</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❄</span> Expressive Arts</h3>
+                        <p>Hinz: "Expressive Therapies Continuum"<br>McNiff: "Art as Medicine"<br>Knill et al: "Principles"</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">❄</span> Identity & Transition</h3>
+                        <p>Turner: "Ritual Process"<br>Bridges: "Transitions"<br>Levinson: "Seasons of Life"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="crisis-box">
+                <h3>❄ Support Resources</h3>
+                <p>
+                    If winter themes bring up overwhelming grief, depression, or dark thoughts:<br><br>
+                    <strong>National Suicide Prevention Lifeline:</strong> 988<br>
+                    <strong>Crisis Text Line:</strong> Text HOME to 741741<br>
+                    <strong>SAMHSA National Helpline:</strong> 1-800-662-4357<br>
+                    <strong>NAMI Helpline:</strong> 1-800-950-6264<br><br>
+                    Remember: There's a difference between sacred winter (a season) and clinical depression (which needs treatment). If you're not sure which you're experiencing, please reach out.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const pills = document.querySelectorAll('.nav-pill');
+            
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === pageIndex);
+            });
+            
+            pills.forEach((pill, index) => {
+                pill.classList.toggle('active', index === pageIndex);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle expandable sections
+        function toggleExpand(element) {
+            element.classList.toggle('open');
+        }
+
+        // Save reflection
+        function saveReflection() {
+            const reflection = {
+                rest: document.getElementById('restInput').value,
+                release: document.getElementById('releaseInput').value,
+                germinating: document.getElementById('germinatingInput').value,
+                wisdom: document.getElementById('wisdomInput').value,
+                honor: document.getElementById('honorInput').value,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('winter_solstice_reflection', JSON.stringify(reflection));
+
+            const notice = document.getElementById('savedNotice');
+            notice.style.display = 'block';
+            setTimeout(() => {
+                notice.style.display = 'none';
+            }, 3000);
+        }
+
+        // Clear reflection
+        function clearReflection() {
+            if (confirm('Are you sure you want to clear your reflection? This cannot be undone.')) {
+                document.getElementById('restInput').value = '';
+                document.getElementById('releaseInput').value = '';
+                document.getElementById('germinatingInput').value = '';
+                document.getElementById('wisdomInput').value = '';
+                document.getElementById('honorInput').value = '';
+            }
+        }
+
+        // Load saved reflection
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('winter_solstice_reflection');
+            if (saved) {
+                const reflection = JSON.parse(saved);
+                if (confirm('Would you like to load your previously saved winter reflection?')) {
+                    document.getElementById('restInput').value = reflection.rest || '';
+                    document.getElementById('releaseInput').value = reflection.release || '';
+                    document.getElementById('germinatingInput').value = reflection.germinating || '';
+                    document.getElementById('wisdomInput').value = reflection.wisdom || '';
+                    document.getElementById('honorInput').value = reflection.honor || '';
+                }
+            }
+
+            // Animate cards
+            const cards = document.querySelectorAll('.concept-card, .station-card');
+            cards.forEach((card, index) => {
+                card.style.animation = `fadeIn 0.6s ease ${index * 0.1}s both`;
+            });
+        });
+    </script>
+</body>
+</html>
